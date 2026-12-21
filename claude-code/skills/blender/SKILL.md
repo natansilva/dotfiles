@@ -81,14 +81,16 @@ CLAUDE.md first) instead of writing mesh code from scratch. The chosen styles ar
 (palette texture of flat cells, tones by normal) and **toon** (3-band cel shading + inverted
 hull outline).
 
-- Importing: a Blender startup script
-  (`~/.config/blender/5.3/scripts/startup/stylekit_path.py`) puts the repo on `sys.path`, so
-  scripts just `import stylekit`: no `sys.path` hack, no symlink. This covers the open
-  Blender (the Blender MCP) and `blender -b --python`. `--factory-startup` skips startup
-  scripts, so in the headless command of section 3 add
-  `--python-expr 'import os, sys; sys.path.append(os.path.expandvars("$HOME/Projetos/blender-stylekit"))'`
-  before `--python`. In an already-open Blender, `importlib.reload` the changed stylekit
-  modules (or restart) after editing the package.
+- Importing: the package is installed with uv into Blender's user modules folder
+  (`uv pip install --target ~/.config/blender/5.3/scripts/modules $HOME/Projetos/blender-stylekit`),
+  so scripts just `import stylekit`. This covers the open Blender (the Blender MCP) and
+  `blender -b --python`. After editing the package, run the same command again, then
+  `importlib.reload` the changed modules in an open Blender (or restart it). Never symlink
+  the package into that folder: `uv pip install --target` writes through the link.
+  `--factory-startup` leaves that folder off `sys.path`, so in the headless command of
+  section 3 add
+  `--python-expr 'import os, sys; sys.path.append(os.path.expandvars("$HOME/.config/blender/5.3/scripts/modules"))'`
+  before `--python`.
 - Recipe: `Palette(base, toned)` → style `Atlas(...)` or `Toon(...)` →
   `MeshBuilder(palette, **style.mb_kwargs)` → primitives (`box`/`tube`/`claw`...) with palette
   role names → `style.finish(mb, name)`. Tag face parts with `mb.tag()` for
