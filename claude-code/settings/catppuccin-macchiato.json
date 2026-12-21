@@ -1,0 +1,21 @@
+{
+  "name": "Catppuccin Macchiato",
+  "base": "dark-ansi",
+  "overrides": {
+    "text": "#cad3f5",
+    "briefLabelYou": "#a6da95",
+    "briefLabelClaude": "#8aadf4",
+    "briefTranscript": "#b8c0e0",
+    "userMessageBackground": "#363a4f",
+    "userMessageBackgroundHover": "#494d64",
+    "border": "#5b6078",
+    "background": "#24273a",
+    "bashBorder": "#494d64",
+    "diffAdded": "#a6da95",
+    "diffAddedDimmed": "#4b6b4b",
+    "diffAddedWord": "#a6da95",
+    "diffRemoved": "#ed8796",
+    "diffRemovedDimmed": "#6b3b42",
+    "diffRemovedWord": "#ed8796"
+  }
+}

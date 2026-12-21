@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(jq *)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {},
+  "extraKnownMarketplaces": {},
+  "theme": "custom:catppuccin-macchiato",
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Cafezando",
+      "Fritando pastel",
+      "Dropando produção",
+      "Fazendo delete sem where",
+      "Commitando na main",
+      "Subindo pra prod numa sexta",
+      "Forçando o push com --force",
+      "Resetando o banco",
+      "Comentando o teste que falha",
+      "Hardcodando a senha",
+      "Ignorando o warning",
+      "Copiando do Stack Overflow",
+      "Rezando pro build passar",
+      "Reiniciando o servidor (de novo)",
+      "Dando merge sem revisar",
+      "Usando a forca total do mega brain"
+    ]
+  }
+}
