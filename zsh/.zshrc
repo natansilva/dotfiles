@@ -117,4 +117,6 @@ source $ZSH/oh-my-zsh.sh
 # Enable pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
+if command -v pyenv >/dev/null; then
+  eval "$(pyenv init - zsh)"
+fi
