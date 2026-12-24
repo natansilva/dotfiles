@@ -30,7 +30,7 @@ Numbers and colours of a given game (budget, proportions, palette) belong in tha
 
 ## Shape
 
-- Loft hand-placed rings (`scripts/sculpt.py` in the same project) instead of stacking boxes and tubes. Parts that
+- Loft hand-placed rings (`stylekit.sculpt`) instead of stacking boxes and tubes. Parts that
   join, such as hips and legs, are one surface; parts glued on top look glued on.
 - Garments are shells with thickness, open where the real one opens. Layers need a clear gap, or the lower one
   pokes through once it bends.
@@ -54,6 +54,7 @@ Numbers and colours of a given game (budget, proportions, palette) belong in tha
 
 ## Clips
 
+- Build them with `stylekit.rig` (`add_action` keys a pose function, `two_bone_ik` for limbs).
 - A run leans the trunk forward, with the hips ahead of the feet and the legs pushing from behind. With the trunk
   upright, the legs seem to run away from it.
 - Check by measuring: feet still on the ground during the stance at the authored speed, nothing below the floor (tilting
@@ -65,17 +66,17 @@ Numbers and colours of a given game (budget, proportions, palette) belong in tha
 
 ## Traps
 
-- Exporting with `export_animation_mode="ACTIONS"` includes every action in the file. Remove the model, its armature
-  and all actions between two rigged exports, or each GLB carries the previous characters' clips.
+- Exporting with `export_animation_mode="ACTIONS"` includes every action in the file. Between two rigged
+  exports call `discard_rig(objects, actions)`, or each GLB carries the previous characters' clips.
 - Finishing a mesh guesses the outside of open pieces, and patches may end up inverted, which Godot culls. Turn
   them the right way afterwards (`face_outwards`) and count the back faces that the camera sees.
 - `bpy.ops.file.pack_all()` skips images made in memory: pack the atlas itself, or the saved `.blend` opens black.
 - More palette roles than fit in the atlas grid make it grow, which moves every UV: rebuild all models together.
 
-- `mathutils.noise.noise_vector` is seeded by the clock. Build the vector from three `noise.noise` calls.
+- `mathutils.noise.noise_vector` is seeded by the clock. Use `stylekit.sculpt.noise_vector`.
 - Check that builds repeat with starts **a few seconds apart**; started together, they hide clock seeds.
-- Create vertex layers (weights, face regions) before the first shape: adding one invalidates references.
-- Export rigged models with `export_apply=False`, or the shape keys are lost.
+- Create vertex layers (`stylekit.skin.Skin`, face regions) before the first shape: adding one invalidates references.
+- Export rigged models with `export_rigged_glb`; `export_glb` applies modifiers, which loses the shape keys and the skeleton.
 - Godot, physics at 60 Hz: on a faster screen the character shakes unless physics interpolation is on and the
   camera follows `get_global_transform_interpolated()`. Turn interpolation off on what animations move, and
   call `reset_physics_interpolation()` after a teleport.

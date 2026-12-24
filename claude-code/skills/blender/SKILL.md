@@ -99,6 +99,8 @@ hull outline).
   `MeshBuilder(palette, **style.mb_kwargs)` → primitives (`box`/`tube`/`claw`...) with palette
   role names → `style.finish(mb, name)`. Tag face parts with `mb.tag()` for
   `add_expressions`; colour faces made directly in `mb.bm` with `mb.paint()`; mark small pieces `fine=True`; thin the outline with `outline_scale()`.
+- Rigged characters: `stylekit.sculpt` (surfaces), `stylekit.skin` (weights while modelling), `stylekit.rig`
+  (armature, IK, actions) and `export_rigged_glb`; the README has an example under "Characters".
 - Godot: `stylekit.godot.export` (GLB, lights.json, first .import) and `install()`; calibrated
   light conversion lives in `res://stylekit/lights.gd`.
 - Lessons that held: model for what the game camera sees (silhouette, top/back reads);
