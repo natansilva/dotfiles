@@ -36,6 +36,7 @@ delegate a docs lookup to `athena` instead of guessing.
   follows memory addresses, so it changes between processes) and never seed
   randomness from sums taken in loop order. Iterate lists, or sort by
   position, and derive seeds from stable data (e.g. rounded positions).
+  `mathutils.noise.noise_vector` is seeded by the clock; `noise.noise` isn't.
 
 ## 3. Run headless
 
@@ -75,6 +76,9 @@ claim it works.
 
 ## 5. Recipes: the user's low-poly styles (blender-stylekit)
 
+**Characters and creatures**: follow [characters.md](characters.md), step by step, with the user's
+approval between steps.
+
 When building game assets for this user (low poly for their Godot games), use their package
 `stylekit` from the repo `$HOME/Projetos/blender-stylekit` (read its README.md and
 CLAUDE.md first) instead of writing mesh code from scratch. The chosen styles are **atlas**
@@ -94,7 +98,7 @@ hull outline).
 - Recipe: `Palette(base, toned)` → style `Atlas(...)` or `Toon(...)` →
   `MeshBuilder(palette, **style.mb_kwargs)` → primitives (`box`/`tube`/`claw`...) with palette
   role names → `style.finish(mb, name)`. Tag face parts with `mb.tag()` for
-  `add_expressions`; mark small pieces `fine=True`; thin the outline with `outline_scale()`.
+  `add_expressions`; colour faces made directly in `mb.bm` with `mb.paint()`; mark small pieces `fine=True`; thin the outline with `outline_scale()`.
 - Godot: `stylekit.godot.export` (GLB, lights.json, first .import) and `install()`; calibrated
   light conversion lives in `res://stylekit/lights.gd`.
 - Lessons that held: model for what the game camera sees (silhouette, top/back reads);
